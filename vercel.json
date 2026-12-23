@@ -1,0 +1,22 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/dashboard.html",
+      "destination": "/api/dashboard"
+    },
+    {
+      "source": "/reply.html",
+      "destination": "/api/reply"
+    }
+  ],
+  "functions": {
+    "api/dashboard.js": {
+      "includeFiles": "dist/dashboard.html"
+    },
+    "api/reply.js": {
+      "includeFiles": "dist/reply.html"
+    }
+  }
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff7f4" />
+    <title>A little surprise for you</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", "Noto Sans Devanagari", Arial, sans-serif;
+        background: #fff7f4;
+        color: #4a2630;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(circle at 18% 14%, rgba(255, 197, 193, 0.48), transparent 28%),
+          radial-gradient(circle at 82% 82%, rgba(221, 173, 203, 0.35), transparent 30%),
+          linear-gradient(145deg, #fffaf7 0%, #fff2ee 48%, #fce8e7 100%);
+      }
+
+      main {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 32px 20px;
+      }
+
+      .card {
+        width: min(720px, 100%);
+        padding: clamp(38px, 7vw, 70px) clamp(25px, 7vw, 68px);
+        text-align: center;
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        border-radius: 36px;
+        box-shadow: 0 24px 80px rgba(145, 74, 92, 0.14);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        animation: appear 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .heart {
+        display: grid;
+        place-items: center;
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #ff9f9c, #d05e7a);
+        box-shadow: 0 14px 32px rgba(196, 80, 108, 0.25);
+      }
+
+      .heart svg {
+        width: 34px;
+        fill: #fff;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #bc6578;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: #4c2532;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.3rem, 8vw, 4.6rem);
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      h1 em {
+        display: block;
+        margin-top: 8px;
+        color: #c76078;
+        font-weight: 400;
+      }
+
+      .intro {
+        margin: 22px auto 28px;
+        color: #74545c;
+        line-height: 1.7;
+      }
+
+      .options {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 15px 18px;
+        color: #643e48;
+        text-align: left;
+        border: 1px solid rgba(199, 96, 120, 0.18);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.56);
+        cursor: pointer;
+        transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+      }
+
+      .option:hover {
+        transform: translateY(-2px);
+        border-color: rgba(199, 96, 120, 0.42);
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .option input {
+        accent-color: #c76078;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 112px;
+        resize: vertical;
+        padding: 16px 18px;
+        color: #4a2630;
+        font: inherit;
+        line-height: 1.6;
+        border: 1px solid rgba(199, 96, 120, 0.22);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.68);
+        outline: none;
+      }
+
+      textarea:focus {
+        border-color: #c76078;
+        box-shadow: 0 0 0 3px rgba(199, 96, 120, 0.12);
+      }
+
+      .submit {
+        width: 100%;
+        margin-top: 16px;
+        padding: 16px 25px;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #cc6579, #9f405d);
+        box-shadow: 0 13px 28px rgba(163, 64, 89, 0.26);
+        cursor: pointer;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 34px rgba(163, 64, 89, 0.32);
+      }
+
+      .submit:focus-visible {
+        outline: 3px solid rgba(204, 101, 121, 0.35);
+        outline-offset: 4px;
+      }
+
+      .success {
+        display: none;
+        margin: 24px 0 0;
+        color: #a64f66;
+        font-family: "Segoe Script", "Brush Script MT", cursive;
+        font-size: 1.15rem;
+      }
+
+      .success.visible {
+        display: block;
+      }
+
+      .page-nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .page-nav a {
+        color: #a64f66;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .page-nav a:hover {
+        text-decoration: underline;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(20px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @media (max-width: 520px) {
+        .card {
+          border-radius: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card" aria-labelledby="reply-title">
+        <div class="heart" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+        <p class="eyebrow">Your words matter</p>
+        <h1 id="reply-title">Send Your <em>Lovely Reply</em></h1>
+        <p class="intro">Ek option choose karo ya apne dil ki baat likho...</p>
+
+        <form id="reply-form">
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="reply" value="I love you too" />
+              <span>I love you too ❤️</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="reply" value="You make me smile" />
+              <span>You make me smile 😊</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="reply" value="Always and forever" />
+              <span>Always and forever 🌸</span>
+            </label>
+          </div>
+
+          <textarea name="customReply" aria-label="Write your own reply" placeholder="Ya yahan apni reply likho..."></textarea>
+          <button class="submit" type="submit">Send My Reply</button>
+        </form>
+        <p class="success" id="success" role="status">Aapki reply bahut pyaari lagi 💗</p>
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="./love-flower-standalone.html">← Back to flower</a>
+        </nav>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById("reply-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const formData = new FormData(form);
+        const option = formData.get("reply") || "";
+        const custom = formData.get("customReply") || "";
+        const submit = form.querySelector(".submit");
+        const success = document.getElementById("success");
+
+        if (!option && !custom.trim()) {
+          success.textContent = "Pehle ek option choose karo ya apni reply likho.";
+          success.classList.add("visible");
+          return;
+        }
+
+        submit.disabled = true;
+        submit.textContent = "Sending...";
+        success.classList.remove("visible");
+
+        try {
+          const response = await fetch("/api/replies", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ option, custom: custom.trim() }),
+          });
+          if (!response.ok) {
+            const error = await response.json().catch(function () {
+              return { error: "Reply failed" };
+            });
+            throw new Error(error.error || "Reply failed");
+          }
+
+          success.textContent = "Aapki reply bahut pyaari lagi 💗";
+          success.classList.add("visible");
+          form.reset();
+        } catch (error) {
+          success.textContent = error.message === "Reply storage is not configured"
+            ? "Reply service abhi configure nahi hai. Developer se contact karo."
+            : "Reply send nahi hui. Dobara try karo.";
+          success.classList.add("visible");
+        } finally {
+          submit.disabled = false;
+          submit.textContent = "Send My Reply";
+        }
+      });
+    </script>
+  </body>
+</html>
